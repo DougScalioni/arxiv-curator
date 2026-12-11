@@ -12,6 +12,7 @@ load_dotenv()
 
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for, g
 from flask_compress import Compress
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from utils.config import today_str
 from utils.supabase_client import get_admin_client, get_anon_client
@@ -19,6 +20,9 @@ from utils.supabase_client import get_admin_client, get_anon_client
 from datetime import timedelta
 
 app = Flask(__name__, template_folder="templates")
+# Fly.io terminates TLS at its proxy; trust X-Forwarded-Proto/Host so
+# url_for(..., _external=True) builds https:// URLs (e.g. the magic-link redirect).
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 Compress(app)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret-change-me")
 app.permanent_session_lifetime = timedelta(days=30)
