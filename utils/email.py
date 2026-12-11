@@ -111,7 +111,7 @@ def _build_html(kw_papers: list[tuple[dict, list[str]]],
 <body style="font-family:Helvetica,Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;">
 <table style="max-width:640px;margin:0 auto;background:#fff;border:1px solid #ddd;border-collapse:collapse;">
   <tr><td style="background:#b31b1b;padding:16px 24px;">
-    <div style="color:#fff;font-size:18px;font-weight:bold;">arXiv curator
+    <div style="color:#fff;font-size:18px;font-weight:bold;">the arXiv thing
       <span style="font-weight:normal;opacity:0.8;font-size:14px;"> // weekly digest</span>
     </div>
     <div style="color:rgba(255,255,255,0.7);font-size:12px;margin-top:4px;">{week_start} – {week_end}</div>

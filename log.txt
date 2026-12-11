@@ -5,3 +5,13 @@ The UI was showing stale Friday papers on Monday because the app's startup recov
 Added a `--force` flag to the fetcher (`python -m fetcher --force`) to allow re-fetching without manually deleting today's DB entry first.
 
 Confirmed today's stale papers were an arXiv-side issue: their `/new` listing was still showing "Friday, 19 June 2026" at time of investigation.
+
+2026-12-11
+
+Magic-link login was broken: clicking the emailed link always landed back on the login page. Cause: `requirements.txt` only pins `supabase>=2.0`, and newer supabase-py defaults to the PKCE auth flow, so Supabase redirected to `/auth/callback?code=...` instead of `#access_token=...`. The callback JS in `login.html` only reads the URL fragment, found no token, and bounced to `/login?error=no_token`. PKCE can't work here anyway because the code verifier lives in the memory of a throwaway per-request client. Fixed by creating the anon client with `ClientOptions(flow_type="implicit")` in `utils/supabase_client.py`.
+
+Also wrapped the Flask app in werkzeug's `ProxyFix` (`curation_ui/app.py`) so `url_for(..., _external=True)` builds `https://` URLs behind Fly's TLS-terminating proxy. Before, the magic-link redirect was `http://arxiv-curator.fly.dev/auth/callback`, which Supabase can reject (falling back to the Site URL) if only https is allowlisted. Supabase Redirect URLs should include `https://arxiv-curator.fly.dev/auth/callback`.
+
+Deployed via the Fly Deploy workflow (commit 65c20dc); login confirmed working.
+
+Local setup notes from a fresh clone: venv + `pip install -r requirements.txt` works on Python 3.14. On macOS, port 5000 is taken by AirPlay Receiver, so run the UI with `flask --app curation_ui.app run --port 5001`. Local login won't persist over plain http because `SESSION_COOKIE_SECURE` is True. Pushing over HTTPS needs a fine-grained PAT (Contents: read and write).

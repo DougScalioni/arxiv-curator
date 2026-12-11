@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>arXiv curator — sign in</title>
+<title>the arXiv thing — sign in</title>
 <style>
   :root {
     --red: #b31b1b; --red-dark: #440a0a;
@@ -50,7 +50,7 @@
 {% if callback %}
 <!-- Magic link callback — read tokens from URL fragment and send to server -->
 <div class="card">
-  <div class="brand">arXiv curator</div>
+  <div class="brand">the arXiv thing</div>
   <div class="tagline">Signing you in…</div>
 </div>
 <script>
@@ -74,7 +74,7 @@ if (access_token) {
 
 {% elif sent %}
 <div class="card">
-  <div class="brand">arXiv curator</div>
+  <div class="brand">the arXiv thing</div>
   <div class="message success">
     Magic link sent to <strong>{{ email }}</strong>.<br>
     Check your inbox and click the link to sign in.
@@ -83,7 +83,7 @@ if (access_token) {
 
 {% else %}
 <div class="card">
-  <div class="brand">arXiv curator</div>
+  <div class="brand">the arXiv thing</div>
   <div class="tagline">Sign in with your email — no password needed.</div>
 
   {% if error %}
